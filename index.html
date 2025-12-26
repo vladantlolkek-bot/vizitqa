@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Сайт-визитка Vlad</title>
+
+<style>
+
+:root {
+    --primary-bg: #f0f7ff;
+    --secondary-bg: #ffffff;
+    --text-color: #222831;
+    --accent-color: #00ADB5;
+    --card-bg: #ffffff;
+    --wave-color: #00adb533;
+    --bubble-color: #00adb522;
+}
+
+[data-theme="dark"] {
+    --primary-bg: #0a1929;
+    --secondary-bg: #1a2a3a;
+    --text-color: #EEEEEE;
+    --accent-color: #00ffea;
+    --card-bg: #1e2a3a;
+    --wave-color: #00ffea33;
+    --bubble-color: #00ffea22;
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--primary-bg);
+    color: var(--text-color);
+    overflow-x: hidden;
+    position: relative;
+    min-height: 100vh;
+}
+
+
+.wave-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    opacity: 0.7;
+}
+
+.wave {
+    position: absolute;
+    background: var(--wave-color);
+    border-radius: 50%;
+    filter: blur(40px);
+    animation: float 20s infinite linear;
+}
+
+.wave:nth-child(1) {
+    width: 300px;
+    height: 300px;
+    top: 10%;
+    left: 5%;
+    animation-delay: 0s;
+}
+
+.wave:nth-child(2) {
+    width: 400px;
+    height: 400px;
+    top: 60%;
+    right: 10%;
+    animation-delay: -5s;
+}
+
+.wave:nth-child(3) {
+    width: 250px;
+    height: 250px;
+    bottom: 20%;
+    left: 20%;
+    animation-delay: -10s;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+    25% {
+        transform: translate(50px, 50px) rotate(90deg);
+    }
+    50% {
+        transform: translate(0, 100px) rotate(180deg);
+    }
+    75% {
+        transform: translate(-50px, 50px) rotate(270deg);
+    }
+}
+
+
+.bubbles {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    pointer-events: none;
+}
+
+.bubble {
+    position: absolute;
+    background: var(--bubble-color);
+    border-radius: 50%;
+    animation: rise 15s infinite ease-in;
+}
+
+.bubble:nth-child(1) {
+    width: 40px;
+    height: 40px;
+    left: 10%;
+    animation-duration: 20s;
+}
+
+.bubble:nth-child(2) {
+    width: 20px;
+    height: 20px;
+    left: 20%;
+    animation-duration: 15s;
+    animation-delay: 1s;
+}
+
+.bubble:nth-child(3) {
+    width: 50px;
+    height: 50px;
+    left: 35%;
+    animation-duration: 25s;
+    animation-delay: 2s;
+}
+
+.bubble:nth-child(4) {
+    width: 80px;
+    height: 80px;
+    left: 50%;
+    animation-duration: 30s;
+    animation-delay: 0s;
+}
+
+.bubble:nth-child(5) {
+    width: 35px;
+    height: 35px;
+    left: 65%;
+    animation-duration: 18s;
+    animation-delay: 1s;
+}
+
+@keyframes rise {
+    0% {
+        bottom: -100px;
+        transform: translateX(0);
+    }
+    50% {
+        transform: translateX(100px);
+    }
+    100% {
+        bottom: 1080px;
+        transform: translateX(-100px);
+    }
+}
+
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: var(--secondary-bg);
+    z-index: 1000;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(10px);
+}
+
+.nav-container {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: var(--accent-color);
+    font-size: 28px;
+    font-weight: bold;
+    background: linear-gradient(45deg, var(--accent-color), #00ffea);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-decoration: none;
+    transition: transform 0.3s ease;
+    display: inline-block;
+}
+
+.logo:hover {
+    transform: scale(1.1);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-size: 16px;
+    padding: 8px 16px;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+    display: inline-block;
+    position: relative;
+}
+
+nav a:hover {
+    color: var(--accent-color);
+    transform: scale(1.1);
+}
+
+nav a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: var(--accent-color);
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+
+nav a:hover::after {
+    width: 80%;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.theme-switch {
+    position: relative;
+    display: inline-block;
+    width: 60px;
+    height: 30px;
+    transition: transform 0.3s ease;
+}
+
+.theme-switch:hover {
+    transform: scale(1.1);
+}
+
+.theme-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #222831;
+    transition: .4s;
+    border-radius: 34px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "☀️";
+    height: 22px;
+    width: 22px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+}
+
+input:checked + .slider {
+    background-color: #00ADB5;
+}
+
+input:checked + .slider:before {
+    transform: translateX(30px);
+    content: "🌙";
+}
+
+
+.burger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    z-index: 1001;
+    transition: transform 0.3s ease;
+}
+
+.burger:hover {
+    transform: scale(1.1);
+}
+
+.burger span {
+    width: 25px;
+    height: 3px;
+    background: var(--text-color);
+    transition: 0.3s;
+}
+
+.burger.active span:nth-child(1) {
+    transform: rotate(45deg) translate(6px, 6px);
+}
+
+.burger.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.burger.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(6px, -6px);
+}
+
+/* ===== HERO ===== */
+.hero {
+    padding: 180px 20px 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
+    flex-wrap: wrap;
+    position: relative;
+}
+
+.hero-text {
+    max-width: 500px;
+    animation: fadeInUp 1s ease;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 15px;
+    background: linear-gradient(45deg, var(--accent-color), #00ffea);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+    color: var(--accent-color);
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+.cta-btn {
+    display: inline-block;
+    padding: 16px 32px;
+    background: linear-gradient(45deg, var(--accent-color), #00ffea);
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    font-size: 18px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.cta-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 173, 181, 0.3);
+}
+
+.cta-btn:active {
+    transform: translateY(-1px);
+}
+
+.hero-img {
+    position: relative;
+    animation: floatImage 3s ease-in-out infinite;
+}
+
+.hero-img img {
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 8px solid transparent;
+    background: linear-gradient(45deg, var(--accent-color), #00ffea) border-box;
+}
+
+@keyframes floatImage {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== SECTIONS ===== */
+section {
+    scroll-margin-top: 90px;
+    position: relative;
+    z-index: 1;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    background: linear-gradient(45deg, var(--accent-color), #00ffea);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 50px;
+    position: relative;
+    display: inline-block;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 25%;
+    width: 50%;
+    height: 3px;
+    background: linear-gradient(45deg, var(--accent-color), #00ffea);
+    border-radius: 2px;
+}
+
+/* ===== SKILLS ===== */
+.skills-section {
+    padding: 100px 0;
+    background: var(--secondary-bg);
+    position: relative;
+}
+
+.skills-container {
+    width: 80%;
+    max-width: 1440px;
+    margin: 0 auto;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.skill-card {
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    transition: all 0.3s;
+    border: 2px solid transparent;
+    position: relative;
+    overflow: hidden;
+}
+
+.skill-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, var(--accent-color), transparent);
+    transition: left 0.5s;
+}
+
+.skill-card:hover::before {
+    left: 100%;
+}
+
+.skill-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 173, 181, 0.2);
+    border-color: var(--accent-color);
+}
+
+.skill-icon {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.skill-card h3 {
+    color: var(--accent-color);
+    font-size: 20px;
+}
+
+/* ===== ACHIEVEMENTS ===== */
+.achievements-section {
+    padding: 100px 0;
+    background: var(--primary-bg);
+}
+
+.achievements-container {
+    width: 80%;
+    max-width: 1440px;
+    margin: 0 auto;
+}
+
+.achievements-grid {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.achievement-card {
+    flex: 1 1 calc(33.333% - 30px);
+    background: var(--card-bg);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: all 0.3s;
+    border: 2px solid transparent;
+}
+
+.achievement-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0, 173, 181, 0.2);
+    border-color: var(--accent-color);
+}
+
+.achievement-photo {
+    height: 200px;
+    overflow: hidden;
+}
+
+.achievement-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.achievement-card:hover .achievement-photo img {
+    transform: scale(1.1);
+}
+
+.achievement-content {
+    padding: 25px;
+}
+
+.achievement-title {
+    color: var(--accent-color);
+    margin-bottom: 10px;
+    font-size: 20px;
+}
+
+/* ===== CONTACTS ===== */
+.contacts-section {
+    padding: 100px 0;
+    background: var(--secondary-bg);
+}
+
+.contacts-container {
+    width: 80%;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    padding: 16px;
+    font-size: 16px;
+    border-radius: 15px;
+    border: 2px solid transparent;
+    background: var(--card-bg);
+    color: var(--text-color);
+    font-family: inherit;
+    transition: all 0.3s;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 15px rgba(0, 173, 181, 0.2);
+}
+
+.contact-form textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.contact-form button {
+    padding: 16px;
+    font-size: 18px;
+    background: linear-gradient(45deg, var(--accent-color), #00ffea);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    font-weight: bold;
+}
+
+.contact-form button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 173, 181, 0.3);
+}
+
+
+footer {
+    background: var(--secondary-bg);
+    padding: 30px 20px;
+    text-align: center;
+    border-top: 2px solid var(--accent-color);
+    margin-top: 50px;
+}
+
+/* ===== ADAPTIVE ===== */
+@media (max-width: 1200px) {
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .achievement-card {
+        flex: 1 1 calc(50% - 30px);
+    }
+}
+
+@media (max-width: 768px) {
+    nav ul {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        background: var(--secondary-bg);
+        flex-direction: column;
+        width: 250px;
+        height: 100vh;
+        padding: 80px 20px 20px;
+        transition: right 0.3s;
+        box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+    }
+    
+    nav ul.active {
+        right: 0;
+    }
+    
+    nav a {
+        font-size: 20px;
+        padding: 15px 0;
+        text-align: center;
+    }
+    
+    .burger {
+        display: flex;
+    }
+    
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .achievements-grid {
+        flex-direction: column;
+    }
+    
+    .hero h1 {
+        font-size: 36px;
+    }
+    
+    .hero-img img {
+        width: 250px;
+        height: 250px;
+    }
+    
+    .nav-right {
+        gap: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+
+<div class="wave-container">
+    <div class="wave"></div>
+    <div class="wave"></div>
+    <div class="wave"></div>
+</div>
+
+
+<div class="bubbles">
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+</div>
+
+
+<header>
+    <div class="nav-container">
+        <a href="#hero" class="logo">Vlad</a>
+        
+        <nav>
+            <ul id="nav-menu">
+                <li><a href="#hero">Главная</a></li>
+                <li><a href="#skills">Навыки</a></li>
+                <li><a href="#achievements">Достижения</a></li>
+                <li><a href="#contacts">Контакты</a></li>
+            </ul>
+        </nav>
+        
+        <div class="nav-right">
+            <label class="theme-switch">
+                <input type="checkbox" id="theme-toggle">
+                <span class="slider"></span>
+            </label>
+            
+            <div class="burger" id="burger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </div>
+</header>
+
+
+<section id="hero" class="hero">
+    <div class="hero-text">
+        <h1>Привет! Я Влад — веб-разработчик</h1>
+        <h2>Создаю адаптивные сайты и современные интерфейсы</h2>
+        <p>Работаю с HTML, CSS, JavaScript и Python. Люблю аккуратный код и понятный дизайн. Специализируюсь на создании интерактивных веб-приложений с современными анимациями.</p>
+        <a href="#skills" class="cta-btn">Мои навыки</a>
+    </div>
+    
+    <div class="hero-img">
+       
+       <a href="https://ibb.co/0VjkcXJP"><img src="https://i.ibb.co/x8SyDs5V/IMG-1157.jpg" alt="IMG-1157" border="0"></a>
+    </div>
+</section>
+
+>
+<section id="skills" class="skills-section">
+    <div class="skills-container">
+        <h2 class="section-title">Навыки</h2>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <div class="skill-icon">💻</div>
+                <h3>HTML & CSS</h3>
+                <p>Семантическая вёрстка, адаптивный дизайн, CSS Grid, Flexbox</p>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon">⚙️</div>
+                <h3>JavaScript</h3>
+                <p>ES6+, React, Vue, анимации, работа с API</p>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon">🐍</div>
+                <h3>Python</h3>
+                <p>Django, Flask, автоматизация, бэкенд разработка</p>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon">🧰</div>
+                <h3>Git</h3>
+                <p>Версионный контроль, командная разработка, CI/CD</p>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon">🌐</div>
+                <h3>Адаптивность</h3>
+                <p>Mobile-first подход, кроссбраузерная совместимость</p>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon">🎨</div>
+                <h3>UI / UX</h3>
+                <p>Прототипирование, пользовательский опыт, Figma</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<section id="achievements" class="achievements-section">
+    <div class="achievements-container">
+        <h2 class="section-title">Мои достижения</h2>
+        
+        <div class="achievements-grid">
+            <div class="achievement-card">
+                <div class="achievement-photo">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRPB8qfp_naLfiG-g24KTWI7g48gPp1EOYTlw&s" alt="Университет">
+                </div>
+                <div class="achievement-content">
+                    <h3 class="achievement-title">Поступил в АУПпРБ</h3>
+                    <p>Осознанный выбор учебного заведения и направления. Успешно обучаюсь по специальности "Программная инженерия".</p>
+                </div>
+            </div>
+            
+            <div class="achievement-card">
+                <div class="achievement-photo">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTsxD0MR-LXD-8hJ3MPSChdzLKhuTDgcqMyIQ&s" alt="Linux конструктор">
+                </div>
+                <div class="achievement-content">
+                    <h3 class="achievement-title">Конструктор дистрибутивов Linux</h3>
+                    <p>Создал модульный конструктор сборки Linux-дистрибутивов с графическим интерфейсом и поддержкой плагинов.</p>
+                </div>
+            </div>
+            
+            <div class="achievement-card">
+                <div class="achievement-photo">
+                    <img src="https://i.ibb.co/B2C5SZHR/2025-09-09-16-22-37.jpg" alt="3D моделирование">
+                </div>
+                <div class="achievement-content">
+                    <h3 class="achievement-title">PNG → STL на Python</h3>
+                    <p>Разработал систему автоматического создания 3D STL моделей для 3D-печати по растровым изображениям.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<section id="contacts" class="contacts-section">
+    <div class="contacts-container">
+        <h2 class="section-title">Связаться со мной</h2>
+        
+        <form 
+            class="contact-form"
+            action="https://getform.io/f/akkeyqpa"
+            method="POST"
+        >
+            <input 
+                type="text" 
+                name="name" 
+                placeholder="Ваше имя" 
+                required
+            >
+            
+            <input 
+                type="email" 
+                name="email" 
+                placeholder="Ваш email" 
+                required
+            >
+            
+            <textarea 
+                name="message" 
+                placeholder="Ваше сообщение" 
+                required
+            ></textarea>
+            
+            <input type="hidden" name="_gotcha" style="display:none">
+            
+            <button type="submit">Отправить сообщение</button>
+        </form>
+    </div>
+</section>
+
+<footer>
+    <p>© 2025 Все права защищены))</p>
+</footer>
+
+<script>
+// Бургер меню
+const burger = document.getElementById('burger');
+const menu = document.getElementById('nav-menu');
+
+burger.addEventListener('click', () => {
+    menu.classList.toggle('active');
+    burger.classList.toggle('active');
+});
+
+// Закрытие меню при клике на ссылку
+document.querySelectorAll('nav a').forEach(link => {
+    link.addEventListener('click', () => {
+        menu.classList.remove('active');
+        burger.classList.remove('active');
+    });
+});
+
+// Переключение темы
+const themeToggle = document.getElementById('theme-toggle');
+const currentTheme = localStorage.getItem('theme') || 'light';
+
+// Устанавливаем текущую тему
+if (currentTheme === 'dark') {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    themeToggle.checked = true;
+}
+
+themeToggle.addEventListener('change', () => {
+    if (themeToggle.checked) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        localStorage.setItem('theme', 'dark');
+    } else {
+        document.documentElement.setAttribute('data-theme', 'light');
+        localStorage.setItem('theme', 'light');
+    }
+});
+
+// Плавная прокрутка
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+        
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+            window.scrollTo({
+                top: targetElement.offsetTop - 80,
+                behavior: 'smooth'
+            });
+        }
+    });
+});
+
+// Анимация появления элементов при скролле
+const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+};
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+        }
+    });
+}, observerOptions);
+
+// Наблюдаем за карточками
+document.querySelectorAll('.skill-card, .achievement-card').forEach(card => {
+    card.style.opacity = '0';
+    card.style.transform = 'translateY(20px)';
+    card.style.transition = 'opacity 0.5s, transform 0.5s';
+    observer.observe(card);
+});
+</script>
+
+</body>
+</html>
